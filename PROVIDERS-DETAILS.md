@@ -1479,6 +1479,26 @@ Bu dokümantasyon, QuickPos tarafından desteklenen tüm 48 ödeme sağlayıcıs
 
 ---
 
+### ₿ Nano (XNO)
+- **Website**: https://nano.org
+- **Desteklenen Ülkeler**: Global
+- **Kripto Paralar**: Nano (XNO) - ücretsiz, saniyeler içinde onaylanan transferler
+- **Not**: Aracı ödeme kuruluşu yok; müşteri XNO'yu doğrudan sizin hesabınıza gönderir, ödeme herhangi bir Nano node RPC'si üzerinden kontrol edilir (API anahtarı gerekmez)
+- **Client Oluşturma**:
+  ```javascript
+  {
+    address: 'nano_...', // XNO alacağınız kendi hesabınız
+    rpcUrl: 'https://node.somenano.com/proxy' // Opsiyonel, kendi node'unuzu da kullanabilirsiniz
+  }
+  ```
+- **createPayment Gereken Alanlar**:
+  - `amount`: Ödeme tutarı (XNO)
+  - `currency`: 'XNO'
+  - `orderId`: Benzersiz sipariş ID
+- **handleCallback**: Webhook yoktur; `createPayment`'ın döndürdüğü `{ orderId, amountRaw }` ile çağırın, ödeme hesaba ulaştığında `status: 'success'` döner
+
+---
+
 ## Özet İstatistikler
 
 ### Bölgesel Dağılım
@@ -1487,14 +1507,14 @@ Bu dokümantasyon, QuickPos tarafından desteklenen tüm 48 ödeme sağlayıcıs
 - **Avrupa**: 5 provider
 - **Latin Amerika**: 2 provider
 - **Global**: 14 provider
-- **Kripto Para**: 12 provider
+- **Kripto Para**: 13 provider
 
 ### Para Birimi Çeşitliliği
 - **Toplam Desteklenen Para Birimi**: 100+
 - **En Çok Kullanılan**: USD, EUR, INR, IDR, TRY
 
 ### Toplam İstatistikler
-- **Toplam Provider**: 49
+- **Toplam Provider**: 50
 - **Desteklenen Ülke**: 200+
 - **Kripto Para Desteği**: 2000+ coin
 - **Yerel Ödeme Yöntemi**: 500+

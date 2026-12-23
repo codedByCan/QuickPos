@@ -148,6 +148,11 @@ const testConfig = {
       sandbox: true
     },
     
+    // Nano (XNO) Test - only your own account address, no API key
+    nano: {
+      address: 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3'
+    },
+    
     // Stripe Test
     stripe: {
       secretKey: 'sk_test_YOUR_TEST_SECRET_KEY'
@@ -416,6 +421,7 @@ function getTestDataForProvider(providerName) {
     coingate: { currency: 'USD', amount: '10', receiveCurrency: 'EUR' },
     shurjopay: { currency: 'BDT', amount: '1000', city: 'Dhaka' },
     stripe: { currency: 'USD', amount: '100' },
+    nano: { currency: 'XNO', amount: '0.5' },
     cashfree: { currency: 'INR', amount: '1000', customerId: 'customer_test' },
     payspace: { currency: 'ZAR', amount: '100' },
     payulatam: { currency: 'COP', amount: '10000', country: 'CO', paymentMethod: 'VISA' },
