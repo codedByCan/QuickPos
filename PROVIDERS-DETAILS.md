@@ -1482,7 +1482,7 @@ Bu dokümantasyon, QuickPos tarafından desteklenen tüm 48 ödeme sağlayıcıs
 ### ₿ Nano (XNO)
 - **Website**: https://nano.org
 - **Desteklenen Ülkeler**: Global
-- **Kripto Paralar**: Nano (XNO) - ücretsiz, saniyeler içinde onaylanan transferler
+- **Kripto Paralar**: Nano (XNO)
 - **Not**: Aracı ödeme kuruluşu yok; müşteri XNO'yu doğrudan sizin hesabınıza gönderir, ödeme herhangi bir Nano node RPC'si üzerinden kontrol edilir (API anahtarı gerekmez)
 - **Client Oluşturma**:
   ```javascript
