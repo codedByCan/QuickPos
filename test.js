@@ -469,6 +469,27 @@ async function runTests() {
     results.push(result);
   }
   
+  // Nano: exact raw amounts, and no order for a zero amount
+  if (quickPos.providers.nano) {
+    const nano = quickPos.providers.nano;
+    const check = { provider: 'nano (amounts)', status: 'passed' };
+    try {
+      // 1234567890123456789012345678901 raw, above 2^53
+      const paid = await nano.createPayment({ amount: '1.234567890123456789012345678901', orderId: 'T-1' });
+      const tag = BigInt(paid.data.amountRaw) - 1234567890123456789012345678901n;
+      if (tag < 0n || tag >= 1000000n) throw new Error(`amountRaw ${paid.data.amountRaw} is not the exact price plus a tag`);
+      for (const amount of ['0', '0.0']) {
+        const refused = await nano.createPayment({ amount, orderId: 'T-2' }).then(() => false, () => true);
+        if (!refused) throw new Error(`an order for ${amount} XNO was created`);
+      }
+      console.log('✅ nano: exact raw amount, zero refused');
+    } catch (error) {
+      check.status = 'failed';
+      check.error = error.message;
+    }
+    results.push(check);
+  }
+
   // Sonuçları göster
   console.log('\n\n╔════════════════════════════════════════════════╗');
   console.log('║              Test Results Summary              ║');
