@@ -131,6 +131,7 @@
 | **Volet** | Crypto & fiat gateway | ✅ Active |
 | **Coinbase Commerce** | Crypto gateway | ✅ Active |
 | **Perfect Money** | E-currency | ✅ Active |
+| **Nano (XNO)** | Direct to your own account, no processor, no API key | ✅ Active |
 
 ---
 
@@ -323,6 +324,7 @@ Middleware for handling payment callbacks.
 | Plisio | ✅ | v1.3.0 |
 | Tripay | ✅ | v1.3.0 |
 | Stripe | ✅ | v1.3.1 |
+| Nano (XNO) | ✅ | v1.3.1 |
 | And 30+ more... | ✅ | Ongoing |
 
 </div>
