@@ -488,6 +488,41 @@ async function runTests() {
       check.error = error.message;
     }
     results.push(check);
+
+    // Nano: payment check against mocked node answers (no network)
+    const status = { provider: 'nano (payment check)', status: 'passed' };
+    try {
+      const order = await nano.createPayment({ amount: '0.5', orderId: 'T-3' });
+      const amountRaw = order.data.amountRaw;
+      const realRpc = nano.rpc;
+      const check = async (historyAnswer) => {
+        nano.rpc = async (body) => {
+          if (body.action === 'receivable') return { blocks: '' };
+          if (historyAnswer.error) throw new Error(historyAnswer.error);
+          return historyAnswer;
+        };
+        try {
+          return (await nano.handleCallback({ orderId: 'T-3', amountRaw })).paymentStatus;
+        } finally {
+          nano.rpc = realRpc;
+        }
+      };
+      const receive = (confirmed) => ({ type: 'receive', amount: amountRaw, hash: 'A'.repeat(64), account: 'nano_1sender', confirmed });
+      // rainstorm.city answers "Account not found" for an account that has never received a block
+      const unopened = await check({ error: 'Account not found' });
+      if (unopened !== 'pending') throw new Error(`never-opened account gave ${unopened}, expected pending`);
+      const unconfirmed = await check({ history: [receive('false')] });
+      if (unconfirmed !== 'pending') throw new Error(`unconfirmed receive gave ${unconfirmed}, expected pending`);
+      const confirmed = await check({ history: [receive('true')] });
+      if (confirmed !== 'received') throw new Error(`confirmed receive gave ${confirmed}, expected received`);
+      const failed = await check({ error: 'Bad account number' }).then(() => false, () => true);
+      if (!failed) throw new Error('a node error was not reported');
+      console.log('✅ nano: never-opened account pending, unconfirmed receive not counted');
+    } catch (error) {
+      status.status = 'failed';
+      status.error = error.message;
+    }
+    results.push(status);
   }
 
   // Sonuçları göster
